@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>みなも — じぶんのトリセツ</title>
+
+<meta name="theme-color" content="#cfeaf3" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="みなも" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23bfe6f2'/%3E%3Cstop offset='1' stop-color='%23fbd9e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M40 74 q14 -12 28 0 t28 0 t28 0'/%3E%3Cpath d='M40 104 q14 -12 28 0 t28 0 t28 0'/%3E%3Cpath d='M40 134 q14 -12 28 0 t28 0 t28 0'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --aqua:#bfe6f2;
+    --aqua-deep:#8fc7de;
+    --pink:#fbd9e8;
+    --pink-deep:#f4a6c0;
+    --lav:#e2d7f2;
+    --ink:#55617a;
+    --ink-soft:#8b93a8;
+    --glass:rgba(255,255,255,.55);
+    --glass-strong:rgba(255,255,255,.72);
+    --warm:#f39cbb;
+    --cool:#79bcd6;
+    --radius:24px;
+    --shadow:0 14px 40px rgba(120,150,175,.28);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"Zen Maru Gothic",system-ui,sans-serif;
+    color:var(--ink); background:#dff0f6; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .kure{font-family:"Zen Kurenaido",serif}
+
+  /* ── water surface background ── */
+  #water{position:fixed; inset:0; z-index:-2;
+    background:linear-gradient(150deg,#c9ecf5 0%, #e7e0f4 45%, #fcdcea 100%);}
+  #shimmer{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.9}
+
+  .wrap{max-width:560px; margin:0 auto; padding:0 20px 130px; position:relative}
+
+  /* ── header ── */
+  header{padding:52px 4px 22px; text-align:center; position:relative}
+  header h1{margin:0; font-size:44px; letter-spacing:.22em; color:#fff;
+    text-shadow:0 3px 20px rgba(120,160,190,.55), 0 1px 0 rgba(255,255,255,.5); padding-left:.22em}
+  header .sub{margin-top:8px; font-size:13px; letter-spacing:.32em; color:#5f7488;
+    padding-left:.32em; opacity:.9}
+  header .lead{margin:16px auto 0; max-width:340px; font-size:13.5px; line-height:2;
+    color:#5a6b81; background:var(--glass); padding:12px 18px; border-radius:20px;
+    backdrop-filter:blur(6px); box-shadow:0 6px 18px rgba(120,150,175,.18)}
+
+  /* ── home: 2×2 category cards ── */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px}
+  .cat{
+    position:relative; text-align:left; cursor:pointer; appearance:none;
+    background:var(--glass); backdrop-filter:blur(10px);
+    border:1.5px solid rgba(255,255,255,.65); border-radius:var(--radius);
+    padding:18px 16px 16px; min-height:132px;
+    box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease;
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .cat::before{content:""; position:absolute; inset:0 0 auto 0; height:5px;
+    background:var(--accent, var(--aqua-deep))}
+  .cat:hover{transform:translateY(-3px); box-shadow:0 20px 44px rgba(120,150,175,.32)}
+  .cat:active{transform:translateY(0) scale(.99)}
+  .cat .emo{font-size:26px; line-height:1}
+  .cat .ttl{margin-top:auto; font-size:16px; font-weight:700; color:#4c5875; line-height:1.5}
+  .cat .desc{margin-top:5px; font-size:11px; color:var(--ink-soft); line-height:1.6}
+  .cat .cnt{position:absolute; top:16px; right:16px; font-size:11px; font-weight:700;
+    color:#fff; background:var(--accent,var(--aqua-deep)); min-width:22px; height:22px;
+    border-radius:11px; display:inline-flex; align-items:center; justify-content:center; padding:0 6px;
+    opacity:.9}
+
+  .manual-btn{
+    display:block; width:100%; margin-top:18px; cursor:pointer; appearance:none; border:none;
+    font-family:"Zen Maru Gothic"; font-weight:700; font-size:16px; color:#fff;
+    background:linear-gradient(120deg,var(--aqua-deep),var(--pink-deep));
+    padding:17px; border-radius:44px; letter-spacing:.05em;
+    box-shadow:0 12px 30px rgba(200,150,180,.4), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .2s}
+  .manual-btn:active{transform:scale(.98)}
+  .manual-btn small{display:block; font-weight:500; font-size:11px; opacity:.9; margin-top:3px; letter-spacing:.1em}
+
+  .tiny{text-align:center; font-size:11px; color:#7f8da3; margin-top:22px; line-height:1.9; opacity:.85}
+
+  /* ── category detail view ── */
+  .view{display:none; animation:rise .5s ease}
+  .view.on{display:block}
+  @keyframes rise{from{opacity:0; transform:translateY(12px)}to{opacity:1}}
+
+  .back{display:inline-flex; align-items:center; gap:6px; margin:44px 0 6px; cursor:pointer;
+    appearance:none; border:none; background:var(--glass); color:#556; backdrop-filter:blur(6px);
+    font-family:"Zen Maru Gothic"; font-size:13px; font-weight:500; padding:9px 16px; border-radius:24px;
+    box-shadow:0 4px 12px rgba(120,150,175,.18)}
+
+  .detail-head{margin:14px 2px 4px}
+  .detail-head .emo{font-size:30px}
+  .detail-head h2{margin:6px 0 4px; font-size:23px; color:#46536f; letter-spacing:.03em}
+  .detail-head p{margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.8}
+  .detail-head .orig{margin-top:6px; font-size:11px; color:#9aa2b6}
+
+  .composer{margin-top:18px; background:var(--glass-strong); backdrop-filter:blur(10px);
+    border-radius:var(--radius); padding:16px; box-shadow:var(--shadow);
+    border:1.5px solid rgba(255,255,255,.7)}
+  .composer textarea{width:100%; resize:none; min-height:64px; border:none; border-radius:14px;
+    font-family:"Zen Maru Gothic"; font-size:14.5px; line-height:1.8; color:var(--ink);
+    background:rgba(255,255,255,.85); padding:13px 15px; box-shadow:inset 0 2px 6px rgba(120,150,175,.12)}
+  .composer textarea::placeholder{color:#a9b2c4}
+  .composer textarea:focus{outline:2px solid var(--accent,var(--aqua-deep)); outline-offset:1px}
+  .add{width:100%; margin-top:12px; cursor:pointer; appearance:none; border:none; color:#fff;
+    font-family:"Zen Maru Gothic"; font-weight:700; font-size:15px; padding:14px; border-radius:40px;
+    background:var(--accent,var(--aqua-deep)); box-shadow:0 8px 20px rgba(120,150,175,.28);
+    transition:transform .2s, opacity .2s}
+  .add:active{transform:scale(.98)}
+  .add:disabled{opacity:.4}
+
+  .drops{margin-top:20px; display:flex; flex-direction:column; gap:12px}
+  .drop{position:relative; background:var(--glass); backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,.65); border-left:5px solid var(--accent,var(--aqua-deep));
+    border-radius:8px 20px 20px 8px; padding:15px 44px 15px 17px;
+    box-shadow:0 8px 20px rgba(120,150,175,.18); animation:rise .4s ease}
+  .drop .txt{font-size:14.5px; line-height:1.85; white-space:pre-wrap; word-break:break-word; color:#4d5972}
+  .drop .dt{margin-top:8px; font-size:10.5px; color:#9aa2b6; letter-spacing:.04em}
+  .drop .del{position:absolute; top:12px; right:12px; appearance:none; border:none; background:transparent;
+    color:#b9c0cf; font-size:16px; cursor:pointer; padding:4px; line-height:1}
+  .drop .del:hover{color:var(--pink-deep)}
+
+  .empty-cat{margin-top:26px; text-align:center; color:var(--ink-soft); font-size:13px; line-height:2}
+
+  /* ── manual (トリセツ) view ── */
+  .manual-paper{margin-top:16px; background:var(--glass-strong); backdrop-filter:blur(12px);
+    border-radius:var(--radius); padding:26px 22px 30px; box-shadow:var(--shadow);
+    border:1.5px solid rgba(255,255,255,.7)}
+  .manual-paper .cover{text-align:center; padding-bottom:18px; margin-bottom:8px;
+    border-bottom:1.5px dashed #cdd7e5}
+  .manual-paper .cover .k{font-size:12px; letter-spacing:.3em; color:#8b93a8}
+  .manual-paper .cover h2{margin:6px 0 0; font-size:26px; color:#46536f; letter-spacing:.05em}
+  .manual-paper .cover .who{margin-top:8px; font-size:12.5px; color:var(--ink-soft)}
+
+  .m-sec{margin-top:22px}
+  .m-sec .h{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+  .m-sec .h .e{font-size:20px}
+  .m-sec .h .t{font-size:16px; font-weight:700; color:#4c5875}
+  .m-sec ul{list-style:none; margin:0; padding:0}
+  .m-sec li{position:relative; padding:9px 12px 9px 26px; font-size:14px; line-height:1.8; color:#4d5972;
+    background:rgba(255,255,255,.5); border-radius:12px; margin-bottom:7px}
+  .m-sec li::before{content:""; position:absolute; left:11px; top:16px; width:7px; height:7px;
+    border-radius:50%; background:var(--accent,var(--aqua-deep))}
+  .m-sec .none{color:#a9b2c4; font-size:12.5px; padding-left:2px}
+
+  header.compact{display:none}
+
+  .toast{position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(16px);
+    background:rgba(255,255,255,.92); color:#556; border:1px solid rgba(255,255,255,.9);
+    padding:12px 22px; border-radius:30px; font-size:13px; opacity:0; pointer-events:none;
+    transition:all .35s ease; z-index:50; box-shadow:var(--shadow); backdrop-filter:blur(8px)}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001s!important} }
+  :focus-visible{outline:2px solid var(--aqua-deep); outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="water"></div>
+<canvas id="shimmer"></canvas>
+
+<div class="wrap">
+  <header id="topHeader">
+    <h1 class="kure">みなも</h1>
+    <div class="sub">じぶんの取扱説明書</div>
+    <p class="lead">じぶんに効いたこと、しんどかったこと。<br>ひとつずつ水面に置いていくと、あなたの「トリセツ」ができあがります。</p>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="view on">
+    <div class="grid" id="catGrid"></div>
+    <button class="manual-btn" id="toManual">
+      わたしのトリセツを ひらく
+      <small>あつめた気持ちを、取扱説明書としてよむ</small>
+    </button>
+    <p class="tiny">書いたものは すべて この端末の中だけに保存されます。<br>だれにも送られません。</p>
+  </section>
+
+  <!-- CATEGORY DETAIL -->
+  <section id="detail" class="view">
+    <button class="back" id="backHome1">‹ もどる</button>
+    <div class="detail-head">
+      <div class="emo" id="dEmo">🌱</div>
+      <h2 class="kure" id="dTitle">…</h2>
+      <p id="dHint">…</p>
+      <div class="orig" id="dOrig">…</div>
+    </div>
+    <div class="composer">
+      <textarea id="dInput" rows="2" placeholder="ここに、ひとつ書いてみる。"></textarea>
+      <button class="add" id="dAdd" disabled>水面に そっと置く</button>
+    </div>
+    <div class="drops" id="dDrops"></div>
+    <div class="empty-cat" id="dEmpty" style="display:none">まだ ここには なにもありません。<br>気がむいたら、ひとつずつ。</div>
+  </section>
+
+  <!-- MANUAL -->
+  <section id="manual" class="view">
+    <button class="back" id="backHome2">‹ もどる</button>
+    <div class="manual-paper">
+      <div class="cover">
+        <div class="k kure">S E L F　C A R E</div>
+        <h2 class="kure">わたしの トリセツ</h2>
+        <div class="who" id="mWho">この子との、上手なつきあいかた</div>
+      </div>
+      <div id="mSections"></div>
+    </div>
+    <p class="tiny">むりに全部 うめなくていいよ。<br>気づいたときに、すこしずつ書きたして育てていくもの。</p>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ───── categories ───── */
+const CATS = [
+  { id:"joy_self",  emoji:"🌱", accent:"#f6b8a0",
+    title:"わたしの ごきげんスイッチ", orig:"自分にしてあげて嬉しかったこと",
+    hint:"自分でできる、じぶんの機嫌のとりかた", mtitle:"じぶんで できるケア" },
+  { id:"joy_other", emoji:"💐", accent:"#f39cbb",
+    title:"こうして もらえると うれしい", orig:"人にしてもらって嬉しかったこと",
+    hint:"人に頼っていい、してもらえると嬉しいこと", mtitle:"人に お願いしたいこと" },
+  { id:"sad_self",  emoji:"💧", accent:"#8ec7dd",
+    title:"やりがちな わたしのクセ", orig:"自分にしちゃって悲しかったこと",
+    hint:"つい自分にしてしまう、気をつけたいこと", mtitle:"気をつけたい じぶんのクセ" },
+  { id:"sad_other", emoji:"🌧", accent:"#79bcd6",
+    title:"そっとして おいてほしい", orig:"人からされて悲しかったこと",
+    hint:"されるとつらい、ちょっと苦手なこと", mtitle:"されると つらいこと" },
+];
+
+/* ───── storage ───── */
+const KEY="minamo.v1";
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } }
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
+let data = load();
+CATS.forEach(c=>{ if(!Array.isArray(data[c.id])) data[c.id]=[]; });
+
+/* ───── water shimmer canvas ───── */
+(function(){
+  const cv=document.getElementById("shimmer"), ctx=cv.getContext("2d");
+  let W,H,dpr,motes=[],lines=[],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.width=Math.floor(innerWidth*dpr); H=cv.height=Math.floor(innerHeight*dpr);
+    cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
+    const n=Math.round(innerWidth*innerHeight/20000);
+    motes=[];
+    for(let i=0;i<n;i++){
+      motes.push({x:Math.random()*W, y:Math.random()*H, r:(2.5+Math.random()*6)*dpr,
+        s:(.15+Math.random()*.35)*dpr, ph:Math.random()*6.28, sp:.5+Math.random(),
+        pink:Math.random()<.4});
+    }
+    lines=[];
+    for(let i=0;i<5;i++){
+      lines.push({y:(i+.5)/5, amp:11+Math.random()*15, len:.004+Math.random()*.0045,
+        sp:.0005+Math.random()*.0006, ph:Math.random()*6.28, drift:(Math.random()-.5)*.000028});
+    }
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    // white reflection lines rippling across the water
+    ctx.lineCap="round";
+    for(const L of lines){
+      const yb=(((L.y + Math.sin(t*L.sp+L.ph)*.03 + t*L.drift)%1)+1)%1 * H;
+      ctx.beginPath();
+      for(let x=0;x<=W;x+=14*dpr){
+        const y=yb+Math.sin(x*L.len + t*L.sp*2 + L.ph)*L.amp*dpr;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      const a=.12+(Math.sin(t*.0006+L.ph)*.5+.5)*.16;
+      ctx.strokeStyle=`rgba(255,255,255,${a})`;
+      ctx.lineWidth=2.2*dpr;
+      ctx.shadowColor="rgba(255,255,255,.7)"; ctx.shadowBlur=9*dpr;
+      ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+    // rising sparkles (white + soft pink), visible on light water
+    for(const m of motes){
+      m.y-=m.s; if(m.y<-12*dpr){ m.y=H+12*dpr; m.x=Math.random()*W; }
+      const a=(Math.sin(t*.0018*m.sp+m.ph)*.5+.5);
+      const col=m.pink?"244,166,192":"255,255,255";
+      const rg=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r);
+      rg.addColorStop(0,`rgba(${col},${.18+a*.62})`);
+      rg.addColorStop(1,`rgba(${col},0)`);
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,6.283); ctx.fill();
+    }
+  }
+  resize(); addEventListener("resize",resize);
+  if(reduce){ draw(1200); return; }
+  (function loop(t){ draw(t); requestAnimationFrame(loop); })(0);
+})();
+
+/* ───── view routing ───── */
+const views={home:document.getElementById("home"),detail:document.getElementById("detail"),manual:document.getElementById("manual")};
+const topHeader=document.getElementById("topHeader");
+function show(v){
+  Object.values(views).forEach(s=>s.classList.remove("on"));
+  views[v].classList.add("on");
+  topHeader.style.display = v==="home" ? "block":"none";
+  scrollTo(0,0);
+}
+
+/* ───── home grid ───── */
+const grid=document.getElementById("catGrid");
+function renderHome(){
+  grid.innerHTML=CATS.map(c=>`
+    <button class="cat" data-id="${c.id}" style="--accent:${c.accent}">
+      ${data[c.id].length?`<span class="cnt">${data[c.id].length}</span>`:""}
+      <span class="emo">${c.emoji}</span>
+      <span class="ttl">${c.title}</span>
+      <span class="desc">${c.orig}</span>
+    </button>`).join("");
+}
+grid.addEventListener("click",e=>{
+  const b=e.target.closest(".cat"); if(!b) return;
+  openDetail(b.dataset.id);
+});
+
+/* ───── category detail ───── */
+let curId=null;
+const dInput=document.getElementById("dInput"), dAdd=document.getElementById("dAdd");
+function openDetail(id){
+  curId=id; const c=CATS.find(x=>x.id===id);
+  document.documentElement.style.setProperty("--accent",c.accent);
+  detail.style.setProperty("--accent",c.accent);
+  document.getElementById("dEmo").textContent=c.emoji;
+  document.getElementById("dTitle").textContent=c.title;
+  document.getElementById("dHint").textContent=c.hint;
+  document.getElementById("dOrig").textContent="― "+c.orig;
+  document.getElementById("dInput").placeholder=c.orig+"…";
+  dInput.value=""; dAdd.disabled=true;
+  renderDrops(); show("detail");
+}
+const detail=document.getElementById("detail");
+function renderDrops(){
+  const arr=data[curId], wrap=document.getElementById("dDrops"), empty=document.getElementById("dEmpty");
+  if(!arr.length){ wrap.innerHTML=""; empty.style.display="block"; return; }
+  empty.style.display="none";
+  wrap.innerHTML=arr.map(it=>`
+    <div class="drop" data-id="${it.id}">
+      <button class="del" data-id="${it.id}" aria-label="消す">×</button>
+      <div class="txt">${esc(it.text)}</div>
+      <div class="dt">${fmt(it.date)}</div>
+    </div>`).join("");
+}
+dInput.addEventListener("input",()=>{ dAdd.disabled=!dInput.value.trim(); });
+dAdd.addEventListener("click",()=>{
+  const t=dInput.value.trim(); if(!t) return;
+  data[curId].unshift({id:Date.now(),text:t,date:new Date().toISOString()});
+  persist(); dInput.value=""; dAdd.disabled=true; renderDrops();
+  toast("水面に置いたよ。");
+});
+document.getElementById("dDrops").addEventListener("click",e=>{
+  const b=e.target.closest(".del"); if(!b) return;
+  const id=Number(b.dataset.id), card=b.closest(".drop");
+  card.style.transition="all .35s ease"; card.style.opacity="0"; card.style.transform="translateX(30px)";
+  setTimeout(()=>{ data[curId]=data[curId].filter(x=>x.id!==id); persist(); renderDrops(); },330);
+});
+
+/* ───── manual ───── */
+function renderManual(){
+  document.documentElement.style.setProperty("--accent","#9ab6cf");
+  const box=document.getElementById("mSections");
+  box.innerHTML=CATS.map(c=>{
+    const arr=data[c.id];
+    const items=arr.length
+      ? `<ul>${arr.map(it=>`<li>${esc(it.text)}</li>`).join("")}</ul>`
+      : `<div class="none">まだ書かれていません。</div>`;
+    return `<div class="m-sec" style="--accent:${c.accent}">
+      <div class="h"><span class="e">${c.emoji}</span><span class="t">${c.mtitle}</span></div>
+      ${items}</div>`;
+  }).join("");
+}
+
+/* ───── nav wiring ───── */
+document.getElementById("toManual").addEventListener("click",()=>{ renderManual(); show("manual"); });
+document.getElementById("backHome1").addEventListener("click",()=>{ renderHome(); show("home"); });
+document.getElementById("backHome2").addEventListener("click",()=>{ renderHome(); show("home"); });
+
+/* ───── helpers ───── */
+function esc(s){return (s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function fmt(iso){const d=new Date(iso);const w=["日","月","火","水","木","金","土"][d.getDay()];
+  return `${d.getMonth()+1}.${d.getDate()}(${w})`;}
+let tT; function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),2200);}
+
+renderHome();
+</script>
+</body>
+</html>
